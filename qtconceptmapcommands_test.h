@@ -28,6 +28,7 @@ private slots:
   void SelectAndUnselectLonelyCenterNode() const noexcept;
   void SelectCommandIsIgnoredOnAbsentItem() const noexcept;
   void SetModeCommand() const noexcept;
+  void SetModeCommandTwice() const noexcept;
   void ToggleArrowHeadCommand() const noexcept;
   void ToggleArrowTailCommand() const noexcept;
   void UnselectCommandIsIgnoredOnAbsentItem() const noexcept;

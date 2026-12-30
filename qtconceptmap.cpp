@@ -1672,7 +1672,7 @@ void ribi::cmap::QtConceptMap::SetMode(const ribi::cmap::Mode mode) noexcept
     scene()->addItem(m_tools);
     assert(m_tools->scene());
   }
-  else if (m_tools->scene())
+  else if (mode != Mode::edit && m_tools->scene())
   {
     scene()->removeItem(m_tools);
     assert(!m_tools->scene());

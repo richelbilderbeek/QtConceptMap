@@ -2,6 +2,7 @@
 
 #include "qtconceptmapcommands.h"
 #include "qtconceptmap.h"
+#include "qtconceptmaptoolsitem.h"
 #include "qtconceptmaphelper.h"
 #include "conceptmaphelper.h"
 #include "qtconceptmapqtedge.h"
@@ -252,6 +253,20 @@ void ribi::cmap::QtCommandsTest::SetModeCommand() const noexcept
     }
   );
   QVERIFY(q.GetUndo().count() == 1);
+}
+
+void ribi::cmap::QtCommandsTest::SetModeCommandTwice() const noexcept
+{
+  //Setting the edit mode twice must keep the tool item
+  QtConceptMap q;
+  ProcessCommands(q,
+    {
+      "--command",
+      "set_mode(edit); set_mode(edit)"
+    }
+  );
+  QVERIFY(q.GetMode() == Mode::edit);
+  QVERIFY(q.GetQtToolItem().scene());
 }
 
 void ribi::cmap::QtCommandsTest::ToggleArrowHeadCommand() const noexcept
