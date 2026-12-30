@@ -16,6 +16,7 @@ private slots:
   void CreateOneNewNodeThenUnselect() const noexcept;
   void CreateRelationOverCenterNode() const noexcept;
   void CreateTwoNewNodeCommands() const noexcept;
+  void DeleteSelectedCommand() const noexcept;
   void GetCommandsEmptyWhenOneWord() const noexcept;
   void GetCommandsEmptyWhenTwoWords() const noexcept;
   void GetCommandsEmptyWithManyNonsenseWords() const noexcept;

@@ -1,5 +1,6 @@
 #include "qtconceptmapcommands_test.h"
 
+#include "conceptmapfactory.h"
 #include "qtconceptmapcommands.h"
 #include "qtconceptmap.h"
 #include "qtconceptmaptoolsitem.h"
@@ -9,6 +10,21 @@
 #include "qtconceptmapqtnode.h"
 
 #include <QDebug>
+
+void ribi::cmap::QtCommandsTest::DeleteSelectedCommand() const noexcept
+{
+  QtConceptMap q;
+  q.SetConceptMap(ConceptMapFactory().GetTwoNodeOneEdge());
+  QVERIFY(CountQtNodes(q) == 2);
+  ProcessCommands(q,
+    {
+      "--command",
+      "select(one); delete_selected()"
+    }
+  );
+  QVERIFY(q.GetUndo().count() == 2);
+  QVERIFY(CountQtNodes(q) == 1);
+}
 
 void ribi::cmap::QtCommandsTest::GetCommandsEmptyWhenOneWord() const noexcept
 {

@@ -5,6 +5,8 @@
 #include <sstream>
 #include <stdexcept>
 
+#include <boost/algorithm/string/trim.hpp>
+
 #include <QDebug>
 
 #include "conceptmap.h"
@@ -36,6 +38,14 @@ ribi::cmap::CommandDeleteSelected::CommandDeleteSelected(
 ribi::cmap::CommandDeleteSelected::~CommandDeleteSelected()
 {
 
+}
+
+ribi::cmap::CommandDeleteSelected * ribi::cmap::ParseCommandDeleteSelected(
+  QtConceptMap& qtconceptmap, std::string s)
+{
+  boost::algorithm::trim(s);
+  if (s != "delete_selected()") return nullptr;
+  return new CommandDeleteSelected(qtconceptmap);
 }
 
 void ribi::cmap::CommandDeleteSelected::AddDeletedQtEdges()

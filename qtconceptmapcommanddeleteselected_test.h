@@ -15,6 +15,8 @@ private slots:
   void DeleteSelectedEdge() const noexcept;
   void DeleteSelectedEdges() const noexcept;
   void DeleteSelectedNode() const noexcept;
+  void Parse() const noexcept;
+  void ParseNonsenseFails() const noexcept;
 };
 
 } //~namespace cmap

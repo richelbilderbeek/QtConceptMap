@@ -50,6 +50,11 @@ class CommandDeleteSelected final : public Command
 
 };
 
+///Parse 'delete_selected()'
+///@return nullptr if the text is not that command
+CommandDeleteSelected * ParseCommandDeleteSelected(
+  QtConceptMap& qtconceptmap, std::string s);
+
 } //~namespace cmap
 } //~namespace ribi
 

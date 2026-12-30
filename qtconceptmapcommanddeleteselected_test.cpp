@@ -87,3 +87,17 @@ void ribi::cmap::QtCommandDeleteSelectedTest::DeleteSelectedNode() const noexcep
   QVERIFY(CountSelectedQtNodes(q) == 0);
   QVERIFY(CountQtNodes(q) == 1);
 }
+
+void ribi::cmap::QtCommandDeleteSelectedTest::Parse() const noexcept
+{
+  QtConceptMap q;
+  QVERIFY(ParseCommandDeleteSelected(q, "delete_selected()") != nullptr);
+  QVERIFY(ParseCommandDeleteSelected(q, " delete_selected() ") != nullptr);
+}
+
+void ribi::cmap::QtCommandDeleteSelectedTest::ParseNonsenseFails() const noexcept
+{
+  QtConceptMap q;
+  QVERIFY(ParseCommandDeleteSelected(q, "nonsense") == nullptr);
+  QVERIFY(ParseCommandDeleteSelected(q, "delete_selected(nonsense)") == nullptr);
+}
