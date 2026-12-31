@@ -67,7 +67,9 @@ private slots:
   void DeleteTwoNodesCommand() const noexcept;
   void DeleteTwoNodesKeyboard() const noexcept;
   void DoubleClick() const noexcept;
+  void DoubleClickPutsNodesAtMouseCursor() const noexcept;
   void DoubleClickTwice() const noexcept;
+  void DragMovesNodeAlongWithMouseCursor() const noexcept;
   void EditModeFlags() const noexcept;
   void GetHighlighterConst() const noexcept;
   void GetHighlighter() const noexcept;

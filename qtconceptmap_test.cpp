@@ -981,6 +981,37 @@ void ribi::cmap::QtConceptMapTest::DoubleClick() const noexcept
   QVERIFY(boost::num_vertices(m.ToConceptMap()) == 1);
 }
 
+void ribi::cmap::QtConceptMapTest::DoubleClickPutsNodesAtMouseCursor() const noexcept
+{
+  QtConceptMap m;
+  m.SetMode(Mode::edit);
+  m.resize(800, 600);
+  m.show();
+  QVERIFY(QTest::qWaitForWindowExposed(&m));
+  const std::vector<QPoint> clicks{ QPoint(150, 120), QPoint(600, 400), QPoint(300, 500) };
+  int n_nodes{0};
+  for (const QPoint& click: clicks)
+  {
+    QTest::mouseDClick(m.viewport(), Qt::LeftButton, Qt::NoModifier, click);
+    QTest::qWait(50);
+    ++n_nodes;
+    //All nodes, also the earlier ones, are where the user clicked
+    const auto qtnodes = GetQtNodes(m);
+    QCOMPARE(static_cast<int>(qtnodes.size()), n_nodes);
+    for (int i{0}; i != n_nodes; ++i)
+    {
+      QVERIFY(
+        std::any_of(std::begin(qtnodes), std::end(qtnodes),
+          [&m, &clicks, i](const QtNode* const qtnode)
+          {
+            return (m.mapFromScene(qtnode->pos()) - clicks[i]).manhattanLength() <= 2;
+          }
+        )
+      );
+    }
+  }
+}
+
 void ribi::cmap::QtConceptMapTest::DoubleClickTwice() const noexcept
 {
   QtConceptMap m;
@@ -995,6 +1026,32 @@ void ribi::cmap::QtConceptMapTest::DoubleClickTwice() const noexcept
   QTest::mouseDClick(m.viewport(), Qt::LeftButton);
   m.showFullScreen();
   QVERIFY(boost::num_vertices(m.ToConceptMap()) == 1);
+}
+
+void ribi::cmap::QtConceptMapTest::DragMovesNodeAlongWithMouseCursor() const noexcept
+{
+  QtConceptMap m;
+  m.SetMode(Mode::edit);
+  m.resize(800, 600);
+  m.SetConceptMap(ConceptMapFactory().GetTwoNodes());
+  m.show();
+  QVERIFY(QTest::qWaitForWindowExposed(&m));
+  const QPointF scene_pos_before{GetFirstQtNode(m)->pos()};
+  const QPoint start{m.mapFromScene(scene_pos_before)};
+  QTest::mousePress(m.viewport(), Qt::LeftButton, Qt::NoModifier, start);
+  for (int i{1}; i <= 10; ++i)
+  {
+    const QPoint pos{start + QPoint(8 * i, 6 * i)};
+    QMouseEvent e(
+      QEvent::MouseMove, pos, m.viewport()->mapToGlobal(pos),
+      Qt::NoButton, Qt::LeftButton, Qt::NoModifier
+    );
+    QApplication::sendEvent(m.viewport(), &e);
+    QTest::qWait(20); //Give the scene the time to grow
+  }
+  QTest::mouseRelease(m.viewport(), Qt::LeftButton, Qt::NoModifier, start + QPoint(80, 60));
+  const QPointF moved{GetFirstQtNode(m)->pos() - scene_pos_before};
+  QVERIFY((moved - QPointF(80.0, 60.0)).manhattanLength() < 2.0);
 }
 
 void ribi::cmap::QtConceptMapTest::EditModeFlags() const noexcept

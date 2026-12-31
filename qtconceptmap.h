@@ -224,6 +224,9 @@ QtEdge * GetFirstQtEdge(const QtConceptMap& q) noexcept;
 
 ///Find the first QtNode
 ///Returns nullpt if there are no QtNodes in the scene
+///The size of the scene when there is no (or only a small) concept map
+QRectF GetDefaultSceneRect() noexcept;
+
 QtNode * GetFirstQtNode(const QtConceptMap& q) noexcept;
 
 ///Get all the items that can be focused and selected on

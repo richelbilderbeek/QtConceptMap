@@ -65,6 +65,14 @@ ribi::cmap::QtConceptMap::QtConceptMap(
   //Without this line, mouseMoveEvent won't be called
   this->setMouseTracking(true);
 
+  //Use a fixed scene size.
+  //Without this, the scene grows when a QtNode is added or moved,
+  //which makes the view shift: a new QtNode would then
+  //not be shown where the user clicked
+  this->setSceneRect(GetDefaultSceneRect());
+  this->setResizeAnchor(QGraphicsView::AnchorViewCenter);
+  this->centerOn(0.0, 0.0);
+
   //Allow dragging and dropping
   this->setAcceptDrops(true);
 
@@ -94,6 +102,11 @@ ribi::cmap::QtConceptMap::QtConceptMap(
   CheckInvariants(*this);
 
   this->setViewportUpdateMode(FullViewportUpdate);
+}
+
+QRectF ribi::cmap::GetDefaultSceneRect() noexcept
+{
+  return QRectF(-2000.0, -2000.0, 4000.0, 4000.0);
 }
 
 ribi::cmap::QtConceptMap::~QtConceptMap() noexcept
@@ -1572,6 +1585,16 @@ void ribi::cmap::QtConceptMap::SetConceptMap(const ConceptMap& conceptmap)
   AddNodesToScene(*this, conceptmap);
   AddEdgesToScene(*this, conceptmap);
   CheckInvariants(*this);
+
+  //Make sure all items fit in the scene and show their center
+  if (!GetQtNodes(*this).empty())
+  {
+    const QRectF items_rect{scene()->itemsBoundingRect()};
+    this->setSceneRect(
+      GetDefaultSceneRect().united(items_rect.adjusted(-1000.0, -1000.0, 1000.0, 1000.0))
+    );
+    this->centerOn(items_rect.center());
+  }
 
   //Do not fit to view, as requested by the employer
   //fitInView(scene()->sceneRect(), Qt::KeepAspectRatio);
